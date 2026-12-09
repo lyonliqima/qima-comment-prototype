@@ -859,7 +859,7 @@ body.qadd-mode .app-qima-report-checklist-panel-v22__test.qadd-selected::after{b
   <span class="qadd-hint__pulse"></span>
   <span class="qadd-hint__text">Click a section to add a comment</span>
   <span class="qadd-hint__sep"></span>
-  <span class="qadd-hint__k"><span class="qadd-hint__key">ESC</span> to exit</span>
+  <span class="qadd-hint__k"><span class="qadd-hint__key">Right-click</span> to exit</span>
   <button type="button" class="qadd-hint__close" id="qadd-hint-close" aria-label="Exit comment mode">
     <svg width="11" height="11" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1.4 1.4L10.6 10.6M10.6 1.4L1.4 10.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
   </button>
@@ -1419,6 +1419,17 @@ body.qadd-mode .app-qima-report-checklist-panel-v22__test.qadd-selected::after{b
     if (root.classList.contains('is-open')) { closeModal(); }
     else if (active) { exit(); }
   });
+
+  /* right-click anywhere outside the composer leaves comment mode */
+  document.addEventListener('contextmenu', function(e){
+    if (!active) { return; }
+    /* inside the composer card keep the native menu (paste, spellcheck, ...) */
+    if (e.target && e.target.closest && e.target.closest('.qadd__card')) { return; }
+    e.preventDefault();
+    e.stopPropagation();
+    if (root.classList.contains('is-open')) { closeModal(); }
+    exit();
+  }, true);
 
   function toast(msg){
     var t = document.createElement('div');
